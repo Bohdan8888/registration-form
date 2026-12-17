@@ -1,31 +1,27 @@
 # Registration Form
 
-Шаблон формы регистрации на Vite. Разметка и стили готовы. Файл `src/js/main.js` подключён и оставлен пустым для самостоятельной работы.
+## Getting Started
 
-## Запуск
-
-В папке проекта выполни
+Run the following commands in the project directory.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Открой в браузере адрес, который Vite выведет в терминале.
+Open the URL displayed by Vite in the terminal in your browser.
 
-## Структура проекта
+## Project Structure
 
-- `index.html` — форма и список пользователей
-- `src/css/styles.css` — стили страницы
-- `src/js/main.js` — точка входа для JavaScript
-- `src/images/` — изображения
-- `prettierrc.json` — настройки форматирования
+- `index.html` — registration form and user list
+- `src/css/styles.css` — page styles
+- `src/js/main.js` — JavaScript entry point
+- `src/images/` — images
+- `prettierrc.json` — formatting settings
 
-## Сборка и просмотр
+## Build and Preview
 
 ```sh
 npm run build
 npm run preview
 ```
-
-Vite создаёт сборку в `dist/`. Папки `node_modules/` и `dist/` исключены из Git.
