@@ -8,109 +8,80 @@
     <script src="./src/js/main.js" defer></script>
   </head>
   <body>
-    <main class="container">
-      <section class="registration">
-        <h1>Create an account.</h1>
-        <p class="description">Enter your details to get started.</p>
+  <main class="container">
+  <section class="registration">
+    <h1>Create an account.</h1>
+    <p class="description">Enter your details to get started.</p>
 
-        <form class="registration-form" method="post" novalidate>
-          <div class="field">
-            <label for="username">Username</label>
-            <input
-              type="text"
-              id="username"
-              name="username"
-              autocomplete="username"
-              aria-describedby="username-error"
-              required
-              placeholder="Enter username"
-            />
-            <span id="username-error" class="error username-error" lang="uk"></span>
-          </div>
+    <form class="registration-form" method="post" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter username"
+        />
+        <span class="error username-error"></span>
+      </div>
 
-          <div class="field">
-            <label for="email">Email address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              autocomplete="email"
-              aria-describedby="email-error"
-              required
-              placeholder="name@example.com"
-            />
-            <span id="email-error" class="error email-error" lang="uk"></span>
-          </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="name@example.com"
+        />
+        <span class="error email-error"></span>
+      </div>
 
-          <div class="field">
-            <label for="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              autocomplete="new-password"
-              aria-describedby="password-error"
-              required
-              placeholder="Minimum 8 characters"
-            />
-            <span id="password-error" class="error password-error" lang="uk"></span>
-          </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Minimum 8 characters"
+        />
+        <span class="error password-error"></span>
+      </div>
 
-          <div class="field">
-            <label for="confirm-password">Confirm password</label>
-            <input
-              type="password"
-              id="confirm-password"
-              name="confirmPassword"
-              autocomplete="new-password"
-              aria-describedby="confirm-error"
-              required
-              placeholder="Repeat password"
-            />
-            <span id="confirm-error" class="error confirm-error" lang="uk"></span>
-          </div>
+      <div class="field">
+        <label for="confirm-password">Confirm password</label>
+        <input
+          type="password"
+          id="confirm-password"
+          name="confirmPassword"
+          placeholder="Repeat password"
+        />
+        <span class="error confirm-error"></span>
+      </div>
 
-          <div class="field">
-            <label class="agreement">
-              <input
-                type="checkbox"
-                name="agreement"
-                id="checkbox"
-                aria-describedby="agreement-error"
-                required
-              />
-              I agree to the terms and conditions
-            </label>
-            <span id="agreement-error" class="error agreement-error" lang="uk"></span>
-          </div>
+      <div class="field">
+        <label class="agreement">
+          <input type="checkbox" name="agreement" id="checkbox" />
+          I agree to the terms and conditions
+        </label>
+        <span class="error agreement-error"></span>
+      </div>
 
-          <button type="submit">Create account</button>
+      <button type="submit">Create account</button>
 
-          <p class="error storage-error" role="alert" lang="uk"></p>
-          <p class="success-message" role="status" lang="uk"></p>
-        </form>
-      </section>
+      <p class="success-message"></p>
+    </form>
+  </section>
 
-      <section class="users">
-        <div class="users-header">
-          <h2>Registered users</h2>
-          <span class="users-count">0</span>
-        </div>
+  <section class="users">
+    <div class="users-header">
+      <h2>Registered users</h2>
+      <span class="users-count">0</span>
+    </div>
 
-        <ul class="users-list"></ul>
+    <ul class="users-list"></ul>
 
-        <p class="empty-message">No registered users yet.</p>
-      </section>
-    </main>
-
-    <template id="user-template">
-      <li class="user-item">
-        <div class="user-avatar" aria-hidden="true"></div>
-        <div class="user-info">
-          <span class="user-name"></span>
-          <span class="user-email"></span>
-        </div>
-      </li>
-    </template>
+    <p class="empty-message">No registered users yet.</p>
+  </section>
+</main>
   </body>
 </html>

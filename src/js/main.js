@@ -1,118 +1,150 @@
-const STORAGE_KEY = "registered-users";
-
 const form = document.querySelector(".registration-form");
-const inputs = form.querySelectorAll("input");
-const successMessage = form.querySelector(".success-message");
-const storageError = form.querySelector(".storage-error");
+const errorsmes = document.querySelector(".username-error");
+const errorPassword = document.querySelector(".password-error");
+const errorConfirm = document.querySelector(".confirm-error");
+const errorAgreement = document.querySelector(".agreement-error");
+const errorEmail = document.querySelector(".email-error");
+
+const styleErrorName = document.querySelector("#username");
+const styleErrorEmail = document.querySelector("#email");
+const styleErrorPassword = document.querySelector("#password");
+const styleErrorConfirm = document.querySelector("#confirm-password");
+const styleErrorAgreement = document.querySelector("#checkbox");
+
 const userList = document.querySelector(".users-list");
-const userTemplate = document.querySelector("#user-template");
+
 const usersCount = document.querySelector(".users-count");
 const emptyMessage = document.querySelector(".empty-message");
 
-const users = getUsers();
-users.forEach(renderUser);
-updateUsersCount();
-form.addEventListener("submit", formSubmit);
+const successMessage = document.querySelector(".success-message")
+const STORAGE_KEY = "registered-users";
 
-function getUsers() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-    if (!Array.isArray(saved)) return [];
-
-    return saved.filter(
-      user => typeof user?.username === "string" && typeof user.email === "string",
-    );
-  } catch {
-    return [];
-  }
+const setUser = (arr) =>{
+localStorage.setItem(STORAGE_KEY, JSON.stringify(arr))
 }
 
-function formSubmit(event) {
-  event.preventDefault();
-  successMessage.textContent = "";
-  storageError.textContent = "";
+const getUser = () =>{
+const getValue = localStorage.getItem(STORAGE_KEY) ?? "[]"
+const json =  JSON.parse(getValue)
+return json
+}
 
+const users = getUser();
+
+const formSubmit = (event) => {
+  event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   data.username = data.username.trim();
-  data.email = data.email.trim().toLowerCase();
+  data.email = data.email.toLocaleLowerCase().trim();
+  data.agreement = Boolean(data.agreement);
+  const errorsMessage = validateUser(data);
+  renderFieldError(errorsmes, errorsMessage.username, styleErrorName);
+  renderFieldError(errorPassword, errorsMessage.password, styleErrorPassword);
+  renderFieldError(
+    errorConfirm,
+    errorsMessage.confirmPassword,
+    styleErrorConfirm,
+  );
+  renderFieldError(
+    errorAgreement,
+    errorsMessage.agreement,
+    styleErrorAgreement,
+  );
+  renderFieldError(errorEmail, errorsMessage.email, styleErrorEmail);
 
-  const errors = validateUser(data);
-  renderFieldErrors(errors);
-  if (Object.keys(errors).length > 0) {
-    form.querySelector(".is-invalid").focus();
-    return;
-  }
-
-  const user = { username: data.username, email: data.email };
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...users, user]));
-  } catch {
-    storageError.textContent = "Не вдалося зберегти дані в браузері.";
-    return;
-  }
-
-  users.push(user);
-  renderUser(user);
-  updateUsersCount();
-  form.reset();
-  successMessage.textContent = "Користувача успішно зареєстровано!";
+ if (Object.keys(errorsMessage).length === 0) {
+    users.push({
+        username: data.username,
+    email: data.email 
+    })
+    renderNewUsers(users)
+    updateUsersCount(users)
+    successMessage.textContent = "Користувача успішно зареєстровано!"
+  event.currentTarget.reset();
+  setUser(users)
+ 
+}else{
+  successMessage.textContent = ""
 }
 
-function validateUser(data) {
+  console.log(users);
+  
+};
+form.addEventListener("submit", formSubmit);
+
+const validateUser = (obj) => {
   const errors = {};
 
-  if (data.username.length < 2) {
+  if (obj.username.length <= 1) {
     errors.username = "Ім’я має містити щонайменше 2 символи!";
   }
-
-  if (!validateEmail(data.email)) {
-    errors.email = "Введіть коректну електронну адресу!";
-  } else if (users.some(user => user.email === data.email)) {
-    errors.email = "Користувач із такою електронною адресою вже зареєстрований!";
-  }
-
-  if (data.password.length < 8) {
+  if (obj.password.length < 8) {
     errors.password = "Пароль має містити щонайменше 8 символів!";
   }
 
-  if (!data.confirmPassword || data.password !== data.confirmPassword) {
+  if (obj.password !== obj.confirmPassword || obj.confirmPassword === "") {
     errors.confirmPassword = "Паролі мають збігатися!";
   }
-
-  if (!data.agreement) {
+  if (obj.agreement === false) {
     errors.agreement = "Необхідно погодитися з умовами реєстрації!";
   }
-
+  if (!validateEmail(obj.email)) {
+    errors.email = "Введіть коректну електронну адресу!";
+  }
+  if (users.some((item)=> item.email === obj.email)) {
+    errors.email = "Користувач із такою електронною адресою вже зареєстрований!"
+  }
+ 
   return errors;
+};
+
+const validateEmail = (email) => {
+  const splitEmail = email.split("@");
+  if (splitEmail.length !== 2 || splitEmail[0] === "" || splitEmail[1] === "")
+    return false;
+
+  const splitPoint = splitEmail[1].split(".");
+  if (splitPoint.length < 2 || splitPoint.includes("")) return false;
+
+  if (email.includes(" ")) return false;
+
+  return true;
+};
+
+const renderFieldError = (domElement, textErrors, styleError) => {
+  if (!textErrors) {
+    domElement.textContent = "";
+    styleError.classList.remove("is-invalid");
+  } else {
+    domElement.textContent = textErrors;
+    styleError.classList.add("is-invalid");
+  }
+};
+
+
+const renderNewUsers = () =>{
+  const newUsers = users.map((item)=>`
+  <li class="user-item">
+  <div class="user-avatar">${item.username.slice(0,1)}</div>
+  <div class="user-info">
+    <span class="user-name">${item.username}</span>
+    <span class="user-email">${item.email}</span>
+  </div>
+</li>
+  `).join("")
+  userList.innerHTML = newUsers;
+  return newUsers
 }
 
-function validateEmail(email) {
-  const parts = email.split("@");
-  if (parts.length !== 2 || !parts[0] || /\s/.test(email)) return false;
+const updateUsersCount = (arr) => {
+if (arr.length === 0) {
 
-  const domain = parts[1].split(".");
-  return domain.length >= 2 && !domain.includes("");
+  emptyMessage.textContent = "No registered users yet"
+} else {
+  emptyMessage.textContent = ""
 }
+usersCount.textContent = arr.length
 
-function renderFieldErrors(errors) {
-  inputs.forEach(input => {
-    const message = errors[input.name] ?? "";
-    const error = document.getElementById(input.getAttribute("aria-describedby"));
-    error.textContent = message;
-    input.classList.toggle("is-invalid", Boolean(message));
-    input.setAttribute("aria-invalid", String(Boolean(message)));
-  });
 }
-
-function renderUser({ username, email }) {
-  const item = userTemplate.content.cloneNode(true);
-  item.querySelector(".user-avatar").textContent = username.slice(0, 1);
-  item.querySelector(".user-name").textContent = username;
-  item.querySelector(".user-email").textContent = email;
-  userList.append(item);
-}
-
-function updateUsersCount() {
-  usersCount.textContent = users.length;
-  emptyMessage.hidden = users.length > 0;
-}
+renderNewUsers()
+updateUsersCount(users)
