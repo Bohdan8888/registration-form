@@ -12,5 +12,8 @@
   "devDependencies": {
     "prettier": "^3.10.1",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1"
   }
 }
